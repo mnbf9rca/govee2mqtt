@@ -53,6 +53,7 @@ When in doubt, use the small path and say so.
 ## Git and pull requests
 
 - **Work in a worktree, never in the main checkout.** Create it with your harness's own worktree tool: Claude Code puts it under `.claude/worktrees/<name>`, Codex under `~/.codex/worktrees/`. Nowhere else: not `/tmp`, not a scratch directory, not inside another repository. Whoever opened a worktree removes it when its pull request merges or the work is dropped.
+- Each seat removes its own worktree with `git worktree remove`; only the builder runs `git worktree prune`, because only it can see every seat's worktrees; a Claude seat that thinks a record needs pruning asks the builder.
 - The main checkout is shared. Run `git branch --show-current` before you commit there.
 - **`gh` defaults to the parent repository in a fork.** Every `gh pr` and `gh issue` command carries `--repo mnbf9rca/govee2mqtt`. A pull request opened without it lands on upstream, in public, under the owner's name.
 - One purpose per pull request. Each fix taken from someone else's unmerged work is its own pull request and names its source.
